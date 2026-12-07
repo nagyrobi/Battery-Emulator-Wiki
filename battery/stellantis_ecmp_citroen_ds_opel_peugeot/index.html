@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -3602,6 +3630,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#step-4-insulate-rs485-bus-from-inverter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 Insulate RS485 bus from inverter
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4655,7 +4694,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -5903,6 +5942,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#step-4-insulate-rs485-bus-from-inverter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 Insulate RS485 bus from inverter
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6215,6 +6265,7 @@ HVIL Out Voltage: 4998mV<br></p>
 <li>BAT+ and GND</li>
 <li>BAT- and GND</li>
 </ul>
+<p>NOTE: Some Inverters (GoodWe for instance), requires DOUBLING capacitance to get it to work reliably. So place 2x 20nF capacitors, or put 4x 10nF capacitors with two of them in parallel.</p>
 <p><img alt="image" src="../../images/stellantis-ecmp-citroen-ds-opel-peugeot-09.png" /></p>
 <p><img alt="image" src="../../images/stellantis-ecmp-citroen-ds-opel-peugeot-10.png" /></p>
 <p>In a (75kwh) Van pack it looks a bit different, there doesn't seem to be a BMS ground in the contactor enclosure. But! You can run a wire from the BMS ground through the pack (30cm distance) to meet up in the contactor box. The pcb in the contactor box also looks a bit different. The top yellow wire is B-, the bottom pink wire is B+:</p>
@@ -6233,6 +6284,8 @@ Alternatively, the same capacitors can be installed on the OUTSIDE of the batter
 <p><img alt="image" src="../../images/stellantis-ecmp-citroen-ds-opel-peugeot-12.png" /></p>
 <h4 id="step-3-insulate-can-bus-from-inverter">Step 3, Insulate CAN bus from inverter<a class="headerlink" href="#step-3-insulate-can-bus-from-inverter" title="Permanent link">~</a></h4>
 <p>CAN needs to be on separate GND plane compared to inverter. Use a CAN opto isolator, or a board that has isolation between CAN chips like for instance the LilyGo T-2CAN. You can also add a CAN Bus isolator, links in the <a href="../../setup/hardware/lightning_strike/">Lightning strike wiki page</a></p>
+<h4 id="step-4-insulate-rs485-bus-from-inverter">Step 4 Insulate RS485 bus from inverter<a class="headerlink" href="#step-4-insulate-rs485-bus-from-inverter" title="Permanent link">~</a></h4>
+<p>If you have a RS485 inverter, it is equally important to isolate the RS485 channel. For instance, The Waveshare ESP32‐S3‐RS485‐CAN has no separation between RS485 and CAN which will cause isolation fault and contactor opening. Use a proper galvanic isolated RS485 module to achieve proper isolator. For instance the "XY-S485 Industrial Isolated TTL to RS485 Converter Module 3.0-5.5V Auto Flow Control For MCU Long-distance Serial Communication" often found on sites like Aliexpress.</p>
 <h3 id="unlocking-the-battery">Unlocking the battery<a class="headerlink" href="#unlocking-the-battery" title="Permanent link">~</a></h3>
 <p>Under the "More Battery Info" page you can run collision unlock, contactor stuck unlock, and isolation error unlocking procedures. Remember to press the "Open contactors" button via the main page before running these requests, otherwise they wont work.</p>
 <p><img alt="image" src="../../images/stellantis-ecmp-citroen-ds-opel-peugeot-13.png" /></p>
@@ -6358,7 +6411,7 @@ Currently you cant clear the 2nd battery error codes from BE, only the 1st batte
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

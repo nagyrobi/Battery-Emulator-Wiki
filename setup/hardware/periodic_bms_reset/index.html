@@ -23,11 +23,11 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Periodic BMS reset - Battery Emulator</title>
+        <title>Periodic BMS Power reset - Battery Emulator</title>
       
     
     
@@ -138,7 +138,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Periodic BMS reset
+              Periodic BMS Power reset
             
           </span>
         </div>
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4360,7 +4388,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -4378,7 +4406,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -5663,11 +5691,11 @@
   
 
 
-  <h1>Periodic BMS reset</h1>
+  <h1>Periodic BMS Power reset</h1>
 
 <h2 id="why-is-periodic-reset-needed">Why is Periodic Reset needed?<a class="headerlink" href="#why-is-periodic-reset-needed" title="Permanent link">~</a></h2>
-<p>Some EV batteries are not able to operate 24/7 nonstop under all conditions. Over time the SOC% will become less and less accurate, and in some integrations like the Nissan LEAF, even the GIDS (Wh remaining) becomes confused (see <a href="https://github.com/dalathegreat/Battery-Emulator/issues/86">Issue 86</a>). Balancing also becomes a problem on some packs.</p>
-<p>The solution is to periodically reset the 12V power going into the BMS. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
+<p>Some EV batteries are not able to operate as turned on 24/7 nonstop under all conditions. Since they were designed to operate in a car, they expect to be turned off from time to time. Without that, various symptoms may appear, like over time the SOC% will become less and less accurate, and in some integrations like the Nissan LEAF, even the GIDS (Wh remaining) becomes confused (<a href="https://github.com/dalathegreat/Battery-Emulator/issues/86">more details</a>). Balancing also becomes a problem on some packs.</p>
+<p>The solution is to periodically reset the 12V IGN input going into the BMS. Just like when you would normally turn off the vehicle. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
 <h3 id="batteries-that-benefit-from-periodic-reset">Batteries that benefit from Periodic Reset<a class="headerlink" href="#batteries-that-benefit-from-periodic-reset" title="Permanent link">~</a></h3>
 <ul>
 <li><a href="../../../battery/nissan_leaf_e_nv200/">Nissan LEAF</a></li>
@@ -5682,12 +5710,12 @@
 <p>Check out the pinout table for each board, to see which pin is defined for <strong>BMS power</strong>, and wire your SSR to that.</p>
 <p>The <strong>BMS power</strong> pin is only configured as an output and driven <strong>HIGH</strong> at boot if <strong>at least one</strong> of the following is true:</p>
 <ul>
-<li><em>Periodic BMS reset every 24h</em> is enabled, <strong>or</strong></li>
-<li><em>Remote BMS reset via MQTT allowed</em> is enabled, <strong>or</strong></li>
+<li><em>Periodic BMS Power reset</em> is enabled, <strong>or</strong></li>
+<li><em>Allow remote BMS Power reset</em> is enabled, <strong>or</strong></li>
 <li>the board forces it on (only the Stark CMR board does this).</li>
 </ul>
 <p>If none of these apply, the initialization block is skipped entirely — the pin is never set as an output and therefore stays low/floating. This is why the pin is not driven high unless one of these options is enabled, and this is why when you don't use this feature, you will have to power your BMS directly.</p>
-<p>Both options behave identically with respect to the pin: enabling <strong>Periodic BMS reset</strong> or <strong>Remote BMS reset via MQTT allowed</strong> alone is enough to drive the pin HIGH at boot, exactly like the periodic option. </p>
+<p>Both options behave identically with respect to the pin: enabling <strong>Periodic BMS Power reset</strong> or <strong>Allow remote BMS Power reset</strong> alone is enough to drive the pin HIGH at boot, exactly like the periodic option. </p>
 <p>The configured pin will remain <strong>HIGH</strong> during regular reboots and OTA in case BMS Reset is configured as the following:</p>
 <ul>
 <li>LilyGo T-2CAN: GPIO3 and GPIO2 (both the default and the option)</li>
@@ -5703,26 +5731,26 @@
 <li><strong>Pause</strong> the emulator so it stops requesting charge/discharge.</li>
 <li><strong>Wait for safe current</strong> — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset <strong>aborts</strong> (to avoid damaging contactors under load) and raises <code>EVENT_PERIODIC_BMS_RESET_FAILURE</code>. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.</li>
 <li><strong>Cut BMS power</strong> — drive <code>BMS_POWER</code> LOW.</li>
-<li><strong>Hold</strong> for the <em>Periodic BMS reset off time</em> (<code>BMSRESETDUR</code>, default <strong>30 s</strong>, configurable in the webserver).</li>
+<li><strong>Hold</strong> for the <em>Periodic BMS Power reset OFF time</em> (<code>BMSRESETDUR</code>, default <strong>30 s</strong>, configurable in the webserver).</li>
 <li><strong>Power back on</strong> — drive <code>BMS_POWER</code> HIGH, then wait a fixed <strong>3 s</strong> warmup.</li>
 <li><strong>Unpause</strong>. Done.</li>
 </ol>
-<p>By default the system will power off for 30 seconds during the daily reboots. This time can be tweaked in the Webserver settings if you want the reset to be shorter or longer (you can set values between 1 and 600 seconds). Some batteries are OK with as short resets as 2 seconds, some others require several minutes to save their settings. Here is the <strong>Periodic BMS reset off time</strong> setting:</p>
+<p>By default the system will power off for 30 seconds during the daily reboots. This time can be tweaked in the Webserver settings if you want the reset to be shorter or longer (you can set values between 1 and 600 seconds). Some batteries are OK with as short resets as 2 seconds, some others require several minutes to save their settings. Here is the <strong>Periodic BMS Power reset OFF time</strong> setting:</p>
 <p><img alt="image" src="../../../images/periodic-bms-reset-04.png" /></p>
 <h2 id="taking-it-into-use">Taking it into use<a class="headerlink" href="#taking-it-into-use" title="Permanent link">~</a></h2>
-<p>There are two ways you can implement Periodic BMS reset:</p>
+<p>There are two ways you can implement Periodic BMS Power reset:</p>
 <ul>
 <li>triggered locally on Battery Emulator</li>
 <li>triggered from an external system through MQTT</li>
 </ul>
 <p>Local triggering has the benefit of operating completely standalone, without any dependency of any third party system. Remote triggering has the benefit of having control of the exact moment you want to perform the reset, take into account various aspects of your energy usage.</p>
 <h3 id="on-demand-trigger">On-demand trigger<a class="headerlink" href="#on-demand-trigger" title="Permanent link">~</a></h3>
-<p>Right under <strong>Periodic BMS reset off time</strong> setting you can find a <strong>Perform a BMS reset now</strong> button to immediately start the procedure on demand. Pressing <strong>Start</strong> will ask for a confirmation:</p>
+<p>Right under <strong>Periodic BMS Power reset OFF time</strong> setting you can find a <strong>Perform a BMS Power reset now</strong> button to immediately start the procedure on demand. Pressing <strong>Start</strong> will ask for a confirmation:</p>
 <p><img alt="image" src="../../../images/periodic-bms-reset-05.png" /></p>
-<p>You will get a notification that "BMS reset started." If you try to trigger it again before it has finished, it will warn you that's already in progress.</p>
+<p>You will get a notification that "BMS Power reset started." If you try to trigger it again before it has finished, it will warn you that's already in progress.</p>
 <h3 id="timed-trigger">Timed trigger<a class="headerlink" href="#timed-trigger" title="Permanent link">~</a></h3>
 <p><img alt="image" height="170" src="../../../images/periodic-bms-reset-02.png" width="721" /></p>
-<p>Enable the <strong>Periodic BMS reset</strong> option. This will reveal 3 options:</p>
+<p>Enable the <strong>Periodic BMS Power reset</strong> option. This will reveal 3 options:</p>
 <ul>
 <li>Do the reset once per 24h or once per 48h</li>
 <li>Defer reset if SOC (either real or scaled) is less than 15%</li>
@@ -5730,13 +5758,13 @@
 </ul>
 <p>Deferring in case of low SOC is useful for cases when reset causes the calculated SOC to differ from the value it was before the reset. In such a case, if the battery was stalling at a min. SOC imposed by the inverter (usually 5%), and BMS would come up with a lower SOC than it had before the reset, it could trigger the inverter to start charging to grid if no sun available, to reach back up to the level required. You can avoid this situation by performing the BMS reset automatically later, when the battery charged back to above 15%.</p>
 <p>Skipping one period if balancing (of either 24h or 48h) can be useful for battery packs which report balancing state correctly. Resetting the BMS while balancing is in progress could be counter-productive on packs which spent a lot of time measuring the cells before balancing. This option gives a chance to the balancing process to actually finish, and only perform the reset a cycle later. We don't wait forever to finish balancing, as it's very unlikely that this process would take multiple days. If it still reports as balancing after a second period has passed, it will be reset nevertheless.</p>
-<p>With <strong>Periodic BMS reset</strong> option enabled, the GPIO pin will be toggled ON upon boot, and when the time comes to reset the BMS, the pin will be turned OFF for the number of seconds configured (default 30).</p>
+<p>With <strong>Periodic BMS Power reset</strong> option enabled, the GPIO pin will be toggled ON upon boot, and when the time comes to reset the BMS, the pin will be turned OFF for the number of seconds configured (default 30).</p>
 <p>The day starts when Battery Emulator is powered on and booted successfully. After 24 hours of uptime, the reset will be triggered.</p>
 <h3 id="remote-trigger-through-mqtt">Remote trigger through MQTT<a class="headerlink" href="#remote-trigger-through-mqtt" title="Permanent link">~</a></h3>
 <p>Battery Emulator's <a href="../../software/mqtt/#button-command-discovery">MQTT</a> implementation subscribes to the <code>BMSRESET</code> command topic to trigger a hardware power-cycle of the BMS from a remote system like <a href="../../software/home_assistant/">Home Assistant</a>. </p>
-<p>The <code>BMSRESET</code> command (and the auto-discovered "BMS Power reset" Home Assistant button) is only acted upon when <strong>Allow remote BMS reset via MQTT</strong> (<code>REMBMSRESET</code>) is enabled. If it is disabled, the command is silently ignored. Note that the HA button is published regardless of this setting, so it can appear in Home Assistant but do nothing until the option is enabled.</p>
+<p>The <code>BMSRESET</code> command (and the auto-discovered "BMS Power reset" Home Assistant button) is only acted upon when <strong>Allow remote BMS Power reset</strong> (<code>REMBMSRESET</code>) is enabled. If it is disabled, the command is silently ignored. Note that the HA button is published regardless of this setting, so it can appear in Home Assistant but do nothing until the option is enabled.</p>
 <p><img alt="image" height="32" src="../../../images/periodic-bms-reset-03.png" width="579" /></p>
-<p>With <strong>Allow remote BMS reset via MQTT</strong> option enabled, the GPIO pin will be toggled ON upon boot. It will be toggled OFF and back ON after the configured time when the command arrives. It doesn't send any battery protocol/CAN message. It performs a <strong>hardware power-cycle of the BMS</strong> by toggling the <code>BMS_POWER</code> GPIO pin, using the exact same routine as the built-in feature.</p>
+<p>With <strong>Allow remote BMS Power reset</strong> option enabled, the GPIO pin will be toggled ON upon boot. It will be toggled OFF and back ON after the configured time when the command arrives. It doesn't send any battery protocol/CAN message. It performs a <strong>hardware power-cycle of the BMS</strong> by toggling the <code>BMS_POWER</code> GPIO pin, using the exact same routine as the built-in feature.</p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>This is not the software <strong>BMS Reset</strong> of the More Battery/Cell Info page. With a Tesla battery, that one has its own <a href="../../software/mqtt/#tesla-bms-reset-and-soc-reset">MQTT command and Home Assistant button</a>, which restarts the BMS controller over CAN and needs no GPIO pin or setting. </p>
@@ -5839,7 +5867,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

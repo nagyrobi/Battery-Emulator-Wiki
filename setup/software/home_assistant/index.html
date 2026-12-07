@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4351,7 +4379,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -5884,13 +5912,13 @@
 </div>
 <p>Once you're done with the install and the <a href="https://www.home-assistant.io/getting-started/onboarding/">onboarding steps</a>, it's worth running through their <a href="https://www.home-assistant.io/getting-started/concepts-terminology/">concepts and terminology</a> page to get in the picture on the principles behind it.</p>
 <h2 id="2-give-home-assistant-a-fixed-ip-address">2. Give Home Assistant a fixed IP address<a class="headerlink" href="#2-give-home-assistant-a-fixed-ip-address" title="Permanent link">~</a></h2>
-<p><strong>Strongly recommended.</strong> The Battery Emulator stores the broker address as a fixed string in its settings, and does not rediscover the broker on its own. If Home Assistant gets a new address from your DHCP server (after a reboot, a lease expiry, or a router restart), the emulator keeps knocking on the old address, all Home Assistant entities go unavailable, and the only fix is to edit the <strong>MQTT server</strong> field on the emulator by hand and rebooting it.</p>
+<p><strong>Strongly recommended.</strong> The Battery Emulator stores the broker address as a fixed string in its settings, and does not rediscover the broker on its own. If Home Assistant gets a new address from your DHCP server (after a reboot, a lease expiry, or a router restart), the emulator keeps knocking on the old address, all Home Assistant entities go unavailable, and the only fix is to edit the <strong>Server</strong> field on the emulator by hand and rebooting it.</p>
 <p>Two ways to do this, either is fine:</p>
 <ul>
 <li><strong>DHCP reservation in your router</strong> - reserve an address for the Home Assistant machine's MAC address. Works with every installation type and keeps all address management in one place. This is the simpler option for most users who use the same network device as router and access point.</li>
 <li><strong>Static IP in Home Assistant</strong> - on Home Assistant OS, go to <strong>Settings</strong> → <strong>System</strong> → <strong>Network</strong>, expand <strong>IPv4</strong> and switch from DHCP to Static. Just make sure you choose an address which falls outside your router's DHCP range.</li>
 </ul>
-<p>Use that address in the emulator's <strong>MQTT server</strong> field in step 6. A plain IP address is preferred over a hostname: <code>homeassistant.local</code> and other mDNS names may not reliably be resolvable if your local network runs into other issues.</p>
+<p>Use that address in the emulator's <strong>Server</strong> field in step 6. A plain IP address is preferred over a hostname: <code>homeassistant.local</code> and other mDNS names may not reliably be resolvable if your local network runs into other issues.</p>
 <div class="admonition warning">
 <p class="admonition-title">WARNING</p>
 <p>Make sure your LAN is <strong>not</strong> on <code>192.168.4.x</code>. That range conflicts with the Battery Emulator's built-in Wi-Fi access point, and MQTT will not work whenever you'd decice to turn it on.</p>
@@ -5941,15 +5969,15 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>MQTT server</strong></td>
+<td><strong>Server</strong></td>
 <td>The fixed IP address of Home Assistant from step 2</td>
 </tr>
 <tr>
-<td><strong>MQTT port</strong></td>
+<td><strong>Port</strong></td>
 <td><code>1883</code></td>
 </tr>
 <tr>
-<td><strong>MQTT user</strong> / <strong>MQTT password</strong></td>
+<td><strong>Username</strong> / <strong>Password</strong></td>
 <td>The login created in step 4</td>
 </tr>
 <tr>
@@ -6329,10 +6357,11 @@
 </span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">      </span><span class="nt">optimistic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">      </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mdi:battery-arrow-down</span>
 </span></code></pre></div>
-<blockquote>
-<p>[!NOTE]
-The emulator doesn't publish the current scaling limits, so these entities are <code>optimistic</code>: they show the last value sent from Home Assistant. Changes aren't saved to the emulator's settings. After an emulator reboot it goes back to its saved values, but Home Assistant keeps showing the last value it sent. To apply the values again after a reboot, trigger an automation on the emulator's availability topic going <code>online</code>.</p>
-</blockquote>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>The emulator doesn't publish the current scaling limits, so these entities are <code>optimistic</code>: they show the last value sent from Home Assistant. Changes aren't saved to the emulator's settings. After an emulator reboot it goes back to its saved values, but Home Assistant keeps showing the last value it sent. To apply the values again after a reboot, trigger an automation on the emulator's availability topic going <code>online</code>.</p>
+<p>Leave <code>retain</code> off on these entities (the default): the emulator ignores retained <code>SET_SCALESOC</code> messages. It also refuses a min that isn't below the current max, and a max that isn't above the current min, so with both set to 50 the later one has no effect.</p>
+</div>
 <h3 id="user-interface-for-set_limits">User interface for <a href="../mqtt/#set_limits">SET_LIMITS</a><a class="headerlink" href="#user-interface-for-set_limits" title="Permanent link">~</a></h3>
 <p>Use an input number helper to select the <strong>limit timeout</strong>, and create two MQTT number entities to select the desired current limits. Always set the desired timeout first, and change the current values after.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">input_number</span><span class="p">:</span>
@@ -6494,7 +6523,7 @@ The emulator doesn't publish the current scaling limits, so these entities are <
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

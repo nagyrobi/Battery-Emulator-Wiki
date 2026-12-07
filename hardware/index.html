@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -560,6 +560,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4444,7 +4472,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -5660,8 +5688,16 @@
 <td>Not offered in the battery list</td>
 </tr>
 <tr>
+<td><a href="../battery/stellantis_ecmp_citroen_ds_opel_peugeot/#compatible-44kwh-82kwh-stla-medium-platform-batteries">Stellantis ECMPv2 102S &amp; STLA 96S</a> battery</td>
+<td>Not offered in the battery list</td>
+</tr>
+<tr>
 <td><a href="../battery/nissan_leaf_e_nv200/#performing-the-reset">Degradation reset for Nissan LEAF</a></td>
 <td>No reset button, the LEAF battery itself works</td>
+</tr>
+<tr>
+<td><a href="../battery/bmw_i3/#soc-havrla-voltage-based-soc">SOC Havrla for BMW i3</a>, with its charge and discharge limits near full and empty, the End-of-charge power and Charge ramp shift settings, the internal resistance estimate and their MQTT values</td>
+<td>The BMS SOC and the BMS power limits are always used, the i3 battery itself works</td>
 </tr>
 <tr>
 <td><a href="../setup/hardware/shunt_qnhck2_16/">QNHCK2-16 DC current clamp</a></td>
@@ -5702,6 +5738,10 @@
 <tr>
 <td>Built-in DTC descriptions on the battery pages</td>
 <td>Shown only when the browser has Internet access</td>
+</tr>
+<tr>
+<td>Web UI icon in the browser tab (favicon)</td>
+<td>The browser shows its default icon</td>
 </tr>
 <tr>
 <td>RS485 driver-enable (DE) pin control</td>
@@ -5826,7 +5866,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

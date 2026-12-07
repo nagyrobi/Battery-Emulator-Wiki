@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4351,7 +4379,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -6122,6 +6150,10 @@
 <p>To control the second battery if it only has CAN activated contactors, you <strong>need to an additional GPIO controlled contactor in series</strong> with it. External contactros controlled like this behave deterministically based on Battery-Emulator status. Contactors get connected directly to GPIO pins on the Battery-Emulator hardware, and the batteries are started up in a controlled manner. The second battery is allowed to join if the voltages are close enough.</p>
 <p>When using batteries with CAN controlled contactors (Tesla/Kia/Hyundai etc.), since CAN control acts on its own by the BMS, it can be very hard to troubleshoot these systems, and figure out why a specific pack is not closing contactors properly, or why it is opening them. The behavior varies: either they have reliable contactor control (MG?), last-resort-opening (Kia?), or no real control (they just close and stay closed). There's the question of whether the battery is happy to close contactors with a live bus - some would see this as a welded contactor and potentially permanently lock out (Volvo?). The safest definitely is to have the extra contactor, unless it is known 100% that that type is happy without it (It seems MG Gen1 is happy without it).</p>
 <p>If your setup has batteries with CAN-controlled contactors, it's enough to add a single-pole contactor to the <strong>2ⁿᵈ battery contactor control via GPIO</strong> control, and intrerrupt only the positive or negative link. The internal contactors will still act on both + and - when it's time to do so.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>CAN controlled packs in double operation are way trickier than GPIO controlled ones. Be very careful so the packs <strong>are not engaged at the same time</strong>, you will blow fuses or at worst damage the batteries if they dump massive amounts of energy inbetween them.</p>
+</div>
 <h3 id="taking-double-battery-into-use">Taking Double Battery into use.<a class="headerlink" href="#taking-double-battery-into-use" title="Permanent link">~</a></h3>
 <p>In the settings:</p>
 <p><img alt="image" src="../../../images/battery-2x-01.png" /></p>
@@ -6226,7 +6258,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

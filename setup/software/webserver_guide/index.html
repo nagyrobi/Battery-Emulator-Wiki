@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4351,7 +4379,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -4939,10 +4967,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#periodic-bms-reset" class="md-nav__link">
+  <a href="#periodic-bms-power-reset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Periodic BMS reset
+        Periodic BMS Power reset
       
     </span>
   </a>
@@ -6376,10 +6404,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#periodic-bms-reset" class="md-nav__link">
+  <a href="#periodic-bms-power-reset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Periodic BMS reset
+        Periodic BMS Power reset
       
     </span>
   </a>
@@ -6750,6 +6778,7 @@
 <li><strong>Inverter allows contactor closing</strong>: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)</li>
 <li><strong>2ⁿᵈ / 3ʳᵈ battery allowed to join</strong>: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel</li>
 <li><strong>Contactors control</strong>: when Battery Emulator drives the contactors itself (<a href="../contactor_control_via_gpio_pins/">contactor control via GPIO</a>), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or <strong>Economized</strong> with <a href="../contactor_control_via_gpio_pins/#pwm-control-for-lower-power-draw">PWM control</a>), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows <strong>non-exclusive</strong>: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.</li>
+<li>The date and time, such as <strong>2026-11-18 08:08:21 UTC</strong>: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> does, over <strong>BYD HVS/HVM over Modbus</strong>.</li>
 </ul>
 <p>If a <a href="../../chargers/">charger</a> is configured, an 🟧 orange card shows its state and output values.</p>
 <h3 id="buttons">Buttons<a class="headerlink" href="#buttons" title="Permanent link">~</a></h3>
@@ -6784,7 +6813,7 @@
 <p>The Settings page holds all the configuration of Battery Emulator. It is made of two parts:</p>
 <ul>
 <li><strong>The settings form</strong> (the cards from Network config to Debug options). Changes made here are stored by the <strong>Save</strong> button at the bottom of the page, and most of them take effect only after a reboot: after saving, the message <strong>Settings saved. Reboot to take the new settings into use.</strong> appears at the top and at the bottom of the page, with a <strong>Reboot</strong> button.</li>
-<li><strong>The battery limits and actions</strong> below the form (the green card, starting with Rescale SOC). These are changed one by one with their <strong>Edit</strong> or <strong>Start</strong> buttons, are stored right away and take effect immediately, without a reboot. See <a href="#battery-limits-and-actions">Battery limits and actions</a>.</li>
+<li><strong>The battery limits and actions</strong> below the form (the green card, starting with Rescale SOC). These are changed one by one with their <strong>Edit</strong>, <strong>Enable</strong>/<strong>Disable</strong> or <strong>Start</strong> buttons, are stored right away and take effect immediately, without a reboot. See <a href="#battery-limits-and-actions">Battery limits and actions</a>.</li>
 </ul>
 <p>Most fields only appear when they are relevant: options of a specific battery, inverter or component appear when that one is selected, and the details of an option appear once it is ticked. Below the form, a grey card shows the interfaces the running battery, inverter and measurement device use.</p>
 <p>When saving, the page checks your input: the browser marks fields with an invalid format, and saving is refused if two batteries are assigned to the same CAN interface (each battery needs a CAN interface of its own, only the <a href="../../../battery/fake_battery/">Fake battery</a> can share one), or if the web interface passwords don't match.</p>
@@ -6973,9 +7002,9 @@
 <td>See <a href="../../../inverter/deye/#notes-on-protocol-violation">Deye</a></td>
 </tr>
 <tr>
-<td><strong>Accept reboot command from inverter</strong>, <strong>Fronius Primo, 450V maxvoltage cap</strong>, <strong>WatchDog Timeout</strong>, <strong>Inverter time (UTC)</strong></td>
+<td><strong>Accept reboot command from inverter</strong>, <strong>Fronius Primo, 450V maxvoltage cap</strong>, <strong>WatchDog Timeout</strong></td>
 <td>BYD Modbus</td>
-<td>See <a href="../../../inverter/fronius/#other-settings">Fronius</a>. The last two only display what the inverter has sent.</td>
+<td>See <a href="../../../inverter/fronius/#other-settings">Fronius</a>. The last one only displays what the inverter has sent.</td>
 </tr>
 <tr>
 <td><strong>Reported cell count</strong>, <strong>module count</strong>, <strong>cells per module</strong>, <strong>voltage level</strong>, <strong>Ah capacity</strong></td>
@@ -6985,7 +7014,7 @@
 <tr>
 <td><strong>Reported battery type</strong></td>
 <td>Solax</td>
-<td>See <a href="../../../inverter/solax/#battery-type-information-2026">Solax battery type information</a></td>
+<td>See <a href="../../../inverter/solax/#battery-type-information">Solax battery type information</a></td>
 </tr>
 <tr>
 <td><strong>FoxESS battery type</strong>, <strong>subtype</strong>, <strong>module count</strong></td>
@@ -7067,8 +7096,8 @@
 <td>See <a href="../contactor_control_via_gpio_pins/#pwm-control-for-lower-power-draw">PWM control</a></td>
 </tr>
 <tr>
-<td><strong>Periodic BMS reset</strong>, <strong>Every</strong>, <strong>Defer reset if SOC less than 15%</strong>, <strong>Skip reset for one period if balancing</strong></td>
-<td>See <a href="../../hardware/periodic_bms_reset/#timed-trigger">Periodic BMS reset</a></td>
+<td><strong>Periodic BMS Power reset</strong>, <strong>Every</strong>, <strong>Defer reset if SOC less than 15%</strong>, <strong>Skip reset for one period if balancing</strong></td>
+<td>See <a href="../../hardware/periodic_bms_reset/#timed-trigger">Periodic BMS Power reset</a></td>
 </tr>
 <tr>
 <td><strong>External precharge via HIA4V1</strong> and its options</td>
@@ -7106,8 +7135,8 @@
 <td>See <a href="../mqtt/#enabling-mqtt">MQTT</a></td>
 </tr>
 <tr>
-<td><strong>Allow remote BMS reset via MQTT</strong></td>
-<td>See <a href="../../hardware/periodic_bms_reset/#remote-trigger-through-mqtt">Periodic BMS reset</a></td>
+<td><strong>Allow remote BMS Power reset</strong></td>
+<td>See <a href="../../hardware/periodic_bms_reset/#remote-trigger-through-mqtt">Periodic BMS Power reset</a></td>
 </tr>
 <tr>
 <td><strong>Home Assistant autodiscovery</strong> and its options</td>
@@ -7145,14 +7174,16 @@
 <h4 id="can-logging">CAN logging<a class="headerlink" href="#can-logging" title="Permanent link">~</a></h4>
 <p>See the page about <a href="../../can_related/can_logging/">CAN logging</a> for more information about the CAN logging function.</p>
 <h3 id="battery-limits-and-actions">Battery limits and actions<a class="headerlink" href="#battery-limits-and-actions" title="Permanent link">~</a></h3>
-<p><img alt="image" src="../../../images/webserver-guide-04.png" /></p>
+<p><img alt="image" src="../../../images/webserver-guide-09.png" /></p>
 <p>These values are changed with their <strong>Edit</strong> button, which asks for the new value. They are stored and take effect immediately, no saving or reboot is needed. The ⓘ icons explain them on the page.</p>
 <h4 id="battery-capacity">Battery capacity<a class="headerlink" href="#battery-capacity" title="Permanent link">~</a></h4>
 <p>How much energy can your battery store? Some batteries autodetect this via CAN communication, this setting is invisible for them, but for battery types that do not, it is good to manually define the value (1-400000 Wh, default 30000) so that your inverter knows how large the battery is.</p>
 <h4 id="rescale-soc">Rescale SOC<a class="headerlink" href="#rescale-soc" title="Permanent link">~</a></h4>
 <p>If enabled, the system rescales the SOC% between the configured <strong>SOC min percentage</strong> (-10 to 50, default 20) and <strong>SOC max percentage</strong> (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable <a href="#inverter-config">Ramp up charge limits gradually</a> in <strong>Inverter config</strong> and raise SOC max percentage to 100%.</p>
-<p><img alt="image" src="../../../images/webserver-guide-18.png" /></p>
+<p>Turn it on or off with the <strong>Enable</strong>/<strong>Disable</strong> button, which asks for confirmation first. <strong>SOC min percentage</strong> must stay below <strong>SOC max percentage</strong>, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.</p>
+<p><img alt="image" src="../../../images/webserver-guide-10.png" /></p>
 <p>For <a href="../battery_2x/">double</a> and <a href="../battery_3x/">triple</a> setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The scaling can also be changed through <a href="../mqtt/#set_scalesoc">MQTT</a>.</p>
+<p>While something else holds the window, the page shows the value in use with the saved one next to it: <em>(remote override, saved 80.0)</em> after an MQTT <code>SET_SCALESOC</code>, until the next reboot, or <em>(battery override, saved 80.0)</em> while a <a href="../../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#full-charge-with-soc-scaling">BYD Atto 3 full charge</a> has raised the top of the window to 100%.</p>
 <div class="admonition note">
 <p class="admonition-title">Chemistry</p>
 <p>For some battery chemistries (LFP especially), rescaling SOC% prevents the battery from top-balancing properly. For these chemistries it is recommended to rescale only the bottom section with <strong>SOC min percentage</strong> (e.g. using 20-100%).</p>
@@ -7174,10 +7205,10 @@
 <p>If you have a 3 kW inverter, the max charge/discharge current would be 3000 W / 300 Vmin = 10 A</p>
 </div>
 <h4 id="manual-charge-voltage-limits">Manual charge voltage limits<a class="headerlink" href="#manual-charge-voltage-limits" title="Permanent link">~</a></h4>
-<p>Disabled by default. This option can be enabled to manually limit the min/max voltage in the system, with <strong>Target charge voltage</strong> (default 450.0 V) and <strong>Target discharge voltage</strong> (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example <a href="../../../inverter/deye/#manual-charge-voltage-limits">Deye</a>). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).</p>
-<p><img alt="image" src="../../../images/webserver-guide-07.png" /></p>
-<h4 id="periodic-bms-reset">Periodic BMS reset<a class="headerlink" href="#periodic-bms-reset" title="Permanent link">~</a></h4>
-<p><strong>Periodic BMS reset off time</strong> (1-600 s, default 30) sets how long the BMS stays powered off during a reset, and <strong>Perform a BMS reset now</strong> starts a reset on demand. Both are shown when <strong>Periodic BMS reset</strong> or <strong>Allow remote BMS reset via MQTT</strong> is enabled. See the dedicated page for <a href="../../hardware/periodic_bms_reset/#on-demand-trigger">Periodic BMS reset</a>.</p>
+<p>Disabled by default. This option can be enabled with its <strong>Enable</strong> button (the page asks for confirmation, and the button then reads <strong>Disable</strong>) to manually limit the min/max voltage in the system, with <strong>Target charge voltage</strong> (default 450.0 V) and <strong>Target discharge voltage</strong> (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example <a href="../../../inverter/deye/#manual-charge-voltage-limits">Deye</a>). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).</p>
+<p><img alt="image" src="../../../images/webserver-guide-11.png" /></p>
+<h4 id="periodic-bms-power-reset">Periodic BMS Power reset<a class="headerlink" href="#periodic-bms-power-reset" title="Permanent link">~</a></h4>
+<p><strong>Periodic BMS Power reset OFF time</strong> (1-600 s, default 30) sets how long the BMS stays powered off during a reset, and <strong>Perform a BMS Power reset now</strong> starts a reset on demand. Both are shown when <strong>Periodic BMS Power reset</strong> or <strong>Allow remote BMS Power reset</strong> is enabled. See the dedicated page for <a href="../../hardware/periodic_bms_reset/#on-demand-trigger">Periodic BMS Power reset</a>.</p>
 <h4 id="undercharged-emergency-recovery-mode">Undercharged emergency recovery mode<a class="headerlink" href="#undercharged-emergency-recovery-mode" title="Permanent link">~</a></h4>
 <p>See the dedicated page for <a href="../../hardware/recovering_undercharged_battery/">Recovering undercharged battery</a>.</p>
 <h3 id="manual-lfp-balancing">Manual LFP balancing<a class="headerlink" href="#manual-lfp-balancing" title="Permanent link">~</a></h3>
@@ -7359,7 +7390,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       

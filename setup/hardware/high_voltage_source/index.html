@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#options-for-external-high-voltage-precharge" class="md-skip">
+        <a href="#why" class="md-skip">
           Skip to content
         </a>
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4296,8 +4324,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -4340,8 +4366,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -4354,6 +4378,167 @@
     <span class="md-ellipsis">
       
         Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-0-inverter-that-can-wake-battery-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 0: Inverter that can wake battery up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-a-dcdc-converter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: DC/DC converter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option A: DC/DC converter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wiring-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes-on-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes on running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-b-tps55288evm-045-xppower-emco-g05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: TPS55288EVM-045 + XPPOWER (emco) G05
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option B: TPS55288EVM-045 + XPPOWER (emco) G05">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wiring-diagram_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-c-hia4v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: HIA4V1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option C: HIA4V1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mod-to-directly-control-by-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mod to directly control by ESP32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mod-to-control-via-fet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mod to control via FET
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decoupling-inverter-from-battery-during-precharge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoupling inverter from battery during precharge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overvoltage-and-reverse-polarity-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overvoltage and reverse-polarity protection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pwm-testmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PWM testmode
       
     </span>
   </a>
@@ -4411,7 +4596,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -5445,8 +5630,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -5459,6 +5642,167 @@
     <span class="md-ellipsis">
       
         Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-0-inverter-that-can-wake-battery-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 0: Inverter that can wake battery up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-a-dcdc-converter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: DC/DC converter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option A: DC/DC converter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wiring-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes-on-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes on running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-b-tps55288evm-045-xppower-emco-g05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: TPS55288EVM-045 + XPPOWER (emco) G05
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option B: TPS55288EVM-045 + XPPOWER (emco) G05">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wiring-diagram_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-c-hia4v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C: HIA4V1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option C: HIA4V1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mod-to-directly-control-by-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mod to directly control by ESP32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mod-to-control-via-fet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mod to control via FET
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decoupling-inverter-from-battery-during-precharge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoupling inverter from battery during precharge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overvoltage-and-reverse-polarity-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overvoltage and reverse-polarity protection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pwm-testmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PWM testmode
       
     </span>
   </a>
@@ -5491,8 +5835,9 @@
   
 
 
-<h1 id="options-for-external-high-voltage-precharge">Options for external high voltage precharge<a class="headerlink" href="#options-for-external-high-voltage-precharge" title="Permanent link">~</a></h1>
-<h3 id="why">Why<a class="headerlink" href="#why" title="Permanent link">~</a></h3>
+  <h1>Options for high voltage precharge</h1>
+
+<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">~</a></h2>
 <p>The MEB battery, but also CCS charge ports require an external high (precharge) voltage to be applied before contactors are closed. This should not be confused with the other Precharge terms used;</p>
 <ul>
 <li>Precharge: Precharge resistor inside battery</li>
@@ -5500,14 +5845,51 @@
 <li>Capacitance: Capacitor needed to wake battery. Can be raw capacitor, or a DC/DC converter that has capacitance</li>
 <li>No precharge on inverter side: Means inverter internally has no contactors, exposing capacitance on BAT input</li>
 </ul>
-<p>One of the options is the HIA4V1 board original or modified. </p>
-<div class="admonition warning">
-<p class="admonition-title">CAUTION</p>
-<p>There are various HIA4V1 board versions available that have different output polarization! Make sure to test separately (testmode described below) before connecting to the battery. There has been cases where the HIA4V1 has damaged the BMS due to overvoltage/wrong polarity. So going for other hardware is recommended.</p>
+<p>You can use the MEB DC/DC converter (Safest OEM option), or a cheap HIA4V1 chinese PCB (cheap and unsafe) to perform the HV precharge</p>
+<h2 id="option-0-inverter-that-can-wake-battery-up">Option 0: Inverter that can wake battery up<a class="headerlink" href="#option-0-inverter-that-can-wake-battery-up" title="Permanent link">~</a></h2>
+<p>This is the best option since you don't have to purchase any parts. Some selected inverters can provide HV to wake up a battery, skipping the need for an external high voltage providing circuit. One example of this is the Solis S6 inverter, which can provide between 120-600V towards the DC battery port. This can be tuned in the smartphone app for the Solis. </p>
+<p><img alt="image" src="../../../images/high-voltage-source-13.png" /></p>
+<h2 id="option-a-dcdc-converter">Option A: DC/DC converter<a class="headerlink" href="#option-a-dcdc-converter" title="Permanent link">~</a></h2>
+<p>This is the recommended option if you can source the DC/DC converter from a Volkswagen MEB vehicle.</p>
+<p><img alt="image" src="../../../images/meb-dcdc-02.png" /></p>
+<p>Part number is 1EA907190G, but it's likely different letters at the end will work as well.</p>
+<h3 id="wiring-diagram">Wiring diagram<a class="headerlink" href="#wiring-diagram" title="Permanent link">~</a></h3>
+<p>Low voltage connector pinout</p>
+<p><img alt="image" src="../../../images/meb-dcdc-01.png" /></p>
+<p>Pinout and connectors part number:</p>
+<ul>
+<li>1EA971398 High voltage harness which contains the HV connector.</li>
+<li>4H0973714B (or without any letter at the end) 8pin low voltage.</li>
+<li>the case of the DC-DC is the GND.</li>
+</ul>
+<p><img alt="image" src="../../../images/meb-dcdc-03.png" /></p>
+<p>Basic integration schematic:</p>
+<p><img alt="Basic integration schematic for the DC/DC converter" src="../../../images/high-voltage-with-dcdc.svg" /></p>
+<ul>
+<li>The schematic above is just a reference, and everyone should adapt it to their setup.</li>
+<li>The DC/DC draws around 360mA in standby mode.</li>
+<li>The HV capacitor is needed for the DC/DC to generate voltage. Its capacitance can be higher or lower, but during tests a value of 470 µF worked fine.</li>
+<li>The MCB is rated at 32A in this example; adapt it according to the inverter specifications.</li>
+</ul>
+<p>A few details on how this works:</p>
+<ul>
+<li>Case A: Using a PSU with manual cold start switch (off-grid or blackout): K1 closes, the DC/DC pre-charges from the AGM, and the BMS closes the contactors. After that the Battery Emulator either keeps K1 closed so the DC/DC charges the AGM, or opens it so the DC/DC is completely unpowered and you save the 360 mA.</li>
+<li>Case B: No PSU, DC/DC is keeping the 12V battery charged. (Active cooling might be needed): Startup is the same, but K1 stays closed. The DC/DC floats the AGM and also feeds the 13.8V rail through the 5A fuse, the cold-start switch and the diode, so the ESP32 and BMS run from the DC/DC.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>K1 relay control is not yet implemented in the software and must currently be handled externally (manual switch).</p>
 </div>
-<h1 id="option-a-tps55288evm-045-xppower-emco-g05-high-voltage-source">Option A: TPS55288EVM-045 + XPPOWER (emco) G05 high voltage source<a class="headerlink" href="#option-a-tps55288evm-045-xppower-emco-g05-high-voltage-source" title="Permanent link">~</a></h1>
+<h3 id="notes-on-running">Notes on running<a class="headerlink" href="#notes-on-running" title="Permanent link">~</a></h3>
+<p>Configure the usage of DC/DC in web settings. The 12V charging voltage is also configurable.
+By setting the minimum voltage the DC/DC goes in stand-by after the precharge is performed and it's also possible to remove it's power supply, so it doesn't consume energy at all.</p>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>These DC/DC converters can be crash locked, but they are unlockable by BE</p>
+</div>
+<h2 id="option-b-tps55288evm-045-xppower-emco-g05">Option B: TPS55288EVM-045 + XPPOWER (emco) G05<a class="headerlink" href="#option-b-tps55288evm-045-xppower-emco-g05" title="Permanent link">~</a></h2>
 <p>The Texas Instruments TPS55288EVM-045 Evaluation Module + XPPOWER (emco) G05 high voltage source is the latest option in external precharge. Compatibility with this was added in firmware v10.11.0.</p>
-<h2 id="wiring-diagram">Wiring diagram<a class="headerlink" href="#wiring-diagram" title="Permanent link">~</a></h2>
+<h3 id="wiring-diagram_1">Wiring diagram<a class="headerlink" href="#wiring-diagram_1" title="Permanent link">~</a></h3>
 <p>Parts needed:</p>
 <ul>
 <li>Texas Instruments TPS55288EVM-045 Evaluation Module</li>
@@ -5526,12 +5908,16 @@
 <li>JP3: OPEN</li>
 <li>JP4: OPEN  </li>
 </ul>
-<h1 id="option-b-hia4v1">Option B: HIA4V1<a class="headerlink" href="#option-b-hia4v1" title="Permanent link">~</a></h1>
+<h2 id="option-c-hia4v1">Option C: HIA4V1<a class="headerlink" href="#option-c-hia4v1" title="Permanent link">~</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">CAUTION</p>
+<p>There are various HIA4V1 board versions available that have different output polarization! Make sure to test separately (testmode described below) before connecting to the battery. There has been cases where the HIA4V1 has damaged the BMS due to overvoltage/wrong polarity. So going for other hardware is recommended.</p>
+</div>
 <p>The HIA4V1 has been used successfully to precharge the MEB battery's inverter port. It can be found on aliexpress. Without modification it requires manually tuning the resistor (marked 104 in the picture below) to match the external voltage to the internal battery voltage. Given the thin traces on the board, it is probably a good idea to put a circuit breaker between the battery and this board.</p>
 <p><img alt="image" src="../../../images/high-voltage-source-01.png" /></p>
 <p><img alt="image" src="../../../images/high-voltage-source-02.png" /></p>
-<h2 id="modified-hia4v1-directly-controlled-via-digital-output-esp32">Modified HIA4V1 directly controlled via digital output ESP32<a class="headerlink" href="#modified-hia4v1-directly-controlled-via-digital-output-esp32" title="Permanent link">~</a></h2>
-<p>The HIA4V1 contains a 555 based oscillator, with the output connected to a MOSFET. This MOSFET is 3v3 compatible, which means we can directly control it from an ESP32 based board like the lilygo.</p>
+<h3 id="mod-to-directly-control-by-esp32">Mod to directly control by ESP32<a class="headerlink" href="#mod-to-directly-control-by-esp32" title="Permanent link">~</a></h3>
+<p>Modified HIA4V1 directly controlled via digital output ESP32: The HIA4V1 contains a 555 based oscillator, with the output connected to a MOSFET. This MOSFET is 3v3 compatible, which means we can directly control it from an ESP32 based board.</p>
 <p>To do this:</p>
 <ul>
 <li>first remove the 620 ohm smd resistor (marked 621) from the board. Easiest way to do this is put some solder on top of the resistor such that it covers both ends, melting the solder of both ends and thus releasing the resistor.  </li>
@@ -5539,8 +5925,8 @@
 <li>Connect this wire via a 330Ω resistor to the pin on the board (eg. io25 on lilygo 485, io19 on Stark).</li>
 <li>Solder a gnd wire to gnd pin of the connector on the underside of the board (if the low voltage gnd of the HIA4V1 is already shared with the lilygo, this step is not necessary). And connect this to the gnd of the board.</li>
 </ul>
-<p><img alt="image" src="../../../images/high-voltage-source-03.png" /> 
-<img alt="image" src="../../../images/high-voltage-source-04.png" /> </p>
+<p><img alt="image" src="../../../images/high-voltage-source-03.png" /> </p>
+<p><img alt="image" src="../../../images/high-voltage-source-04.png" /> </p>
 <p>By using the ledcWriteTone(PRECHARGE_PIN, freq); function you can now tune the voltage. </p>
 <p>Results while powering the board with 12V:</p>
 <ul>
@@ -5553,31 +5939,33 @@
 <p class="admonition-title">CAUTION</p>
 <p>It is absolutely necessary to bias HIA4V1 board with 4x 140k resistors in series across the HV output (4x to increase voltage handling capability), to prevent very high output voltage in no-load situations (which may damage connected equipment). I didn't do it and I destroyed one battery control unit like this :-(.</p>
 </div>
-<h2 id="modified-hia4v1-for-control-via-fet-board">Modified HIA4V1 for control via FET board<a class="headerlink" href="#modified-hia4v1-for-control-via-fet-board" title="Permanent link">~</a></h2>
-<p>HIA4V1 modifications:</p>
+<h3 id="mod-to-control-via-fet">Mod to control via FET<a class="headerlink" href="#mod-to-control-via-fet" title="Permanent link">~</a></h3>
+<p>Modify HIA4V1 for control via FET board:</p>
 <ul>
 <li>Remove 6 (marked) components on the primary side of the transformer</li>
 <li>Bridge the primary side of the coil to the power pin (A)</li>
 <li>Add the output bias resistors 4x 140k (or equivalent) on the HV output pins, protected with shrink sleeve (B)</li>
 <li>Clearly mark the polarity of the HV output to avoid confusion</li>
 </ul>
-<p>Frontside modifications - Components to be removed and output polarity marking:
-<img alt="image" src="../../../images/high-voltage-source-05.png" /></p>
-<p>Backside modifications - Bridge from coil to power pin (A) and HV bias resistors (B)
-<img alt="image" src="../../../images/high-voltage-source-06.png" /></p>
+<p>Frontside modifications - Components to be removed and output polarity marking:</p>
+<p><img alt="image" src="../../../images/high-voltage-source-05.png" /></p>
+<p>Backside modifications - Bridge from coil to power pin (A) and HV bias resistors (B)</p>
+<p><img alt="image" src="../../../images/high-voltage-source-06.png" /></p>
 <p>This method can also be used with the Lilygo HW if a separate FET board is used, any MOS FET that works with a 3V3 signal will work.</p>
 <p>ToDO add link, for now google for: 15A 400W MOS FET Trigger Switch Drive Module PWM Regulator</p>
 <p>Wiring diagram:
-<img alt="image" height="709" src="../../../images/high-voltage-source-10.png" width="1262" /></p>
+<img alt="image" src="../../../images/high-voltage-source-10.png" /></p>
 <h2 id="decoupling-inverter-from-battery-during-precharge">Decoupling inverter from battery during precharge<a class="headerlink" href="#decoupling-inverter-from-battery-during-precharge" title="Permanent link">~</a></h2>
 <p>During precharge the inverter will see a high voltage on its inputs pins. The inverters we have tested on will use this a trigger to startup. This will put a load on this high voltage while the contactors of the battery are not yet closed. This load will disrupt the precharging sequence and will cause the precharge to fail.
 In order to prevent this we decouple the positive input from the inverter while precharging. This is done via a normally closed (NC) high voltage contact. When the precharge sequence is active, this contact will be opened, decoupling the battery and precharge circuit from the inverter.
 We use a normally closed contact, because this does not require any power during normal operation.</p>
 <p>Type used: SEV100ADXL (1NC contact and controlled via 12V)
 <a href="https://nl.aliexpress.com/item/1005004650010865.html?spm=a2g0o.detail.pcDetailTopMoreOtherSeller.1.2c18pc9apc9aDj&amp;gps-id=pcDetailTopMoreOtherSeller&amp;scm=1007.40050.354490.0&amp;scm_id=1007.40050.354490.0&amp;scm-url=1007.40050.354490.0&amp;pvid=09f5a17f-9a78-4a39-b571-88f5f414ad8b&amp;_t=gps-id:pcDetailTopMoreOtherSeller,scm-url:1007.40050.354490.0,pvid:09f5a17f-9a78-4a39-b571-88f5f414ad8b,tpp_buckets:668%232846%238114%231999&amp;pdp_ext_f=%7B%22order%22%3A%2216%22%2C%22eval%22%3A%221%22%2C%22sceneId%22%3A%2230050%22%7D&amp;pdp_npi=4%40dis%21EUR%2126.19%2126.19%21%21%2129.09%2129.09%21%402101ea7117488925298473608e3850%2112000041496624126%21rec%21NL%21164472360%21XZ&amp;utparam-url=scene%3ApcDetailTopMoreOtherSeller%7Cquery_from%3A">Link to contactor</a> or google for: Sayoon SEV100AD SEV100BD Hv Dc-relais 100A</p>
-<p>Alternative NC and NO contactors with complementing specs available through Digikey:
-NC - <a href="https://www.digikey.com/en/products/filter/contactors-electromechanical/969?s=N4IgTCBcDaIIICcCmA3AjABgwOQMIgF0BfIA">Altran Magnetics AREV100NC-series</a>
-NO - <a href="https://www.digikey.com/en/products/filter/contactors-electromechanical/969?s=N4IgTCBcDaIIIBkCiA1AjABgyAugXyA">Altran Magnetics ALEV100-series</a></p>
+<p>Alternative NC and NO contactors with complementing specs available through Digikey:</p>
+<ul>
+<li>NC - <a href="https://www.digikey.com/en/products/filter/contactors-electromechanical/969?s=N4IgTCBcDaIIICcCmA3AjABgwOQMIgF0BfIA">Altran Magnetics AREV100NC-series</a></li>
+<li>NO - <a href="https://www.digikey.com/en/products/filter/contactors-electromechanical/969?s=N4IgTCBcDaIIIBkCiA1AjABgyAugXyA">Altran Magnetics ALEV100-series</a></li>
+</ul>
 <p>The connection is added to the schematic above.</p>
 <h2 id="overvoltage-and-reverse-polarity-protection">Overvoltage and reverse-polarity protection<a class="headerlink" href="#overvoltage-and-reverse-polarity-protection" title="Permanent link">~</a></h2>
 <p><img alt="image" height="292" src="../../../images/high-voltage-source-11.png" width="1001" /></p>
@@ -5701,7 +6089,7 @@ I measured the following:</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       
