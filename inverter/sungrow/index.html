@@ -1453,6 +1453,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#battery-emulators-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Battery Emulator's clock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#example-battery-procedure-with-nissan-leaf" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5255,6 +5266,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/mqtt/" class="md-nav__link">
         
   
@@ -5263,6 +5302,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -6044,6 +6111,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#battery-emulators-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Battery Emulator's clock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#example-battery-procedure-with-nissan-leaf" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6340,6 +6418,15 @@
 <p>ℹ️ To verify wiring: With inverter powered on and CAN wires connected only to the inverter, you should measure over 1V (e.g., 1.38V).</p>
 <h3 id="dedicated-can-channel-recommended">Dedicated CAN Channel (Recommended)<a class="headerlink" href="#dedicated-can-channel-recommended" title="Permanent link">~</a></h3>
 <div class="admonition warning">
+<p class="admonition-title">Batteries that need their own CAN channel</p>
+<p>These batteries cannot share a CAN channel with the inverter:</p>
+<ul>
+<li><strong>BYD vehicle batteries</strong> (Atto 3, Seal, Dolphin etc.), see the <a href="../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#software-setup">BYD battery page</a>.</li>
+<li><strong>BMW i3</strong>, if the inverter uses the <strong>BYD HVS/HVM over CAN</strong> protocol. Both use the same CAN IDs, so they collide.</li>
+</ul>
+<p>Use a board with two CAN channels, such as the <a href="../../hardware/lilygo_t_2can/">LilyGo T-2CAN</a>, or add an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518 CAN channel</a>.</p>
+</div>
+<div class="admonition warning">
 <p class="admonition-title">CAUTION</p>
 <p><strong>Safety Warning:</strong> If using a single CAN channel and the Battery-Emulator hardware disconnects while the system is running (wire break or hardware failure), the inverter will continue charging/discharging the battery. The Sungrow inverter interprets automotive CAN messages as the system being alive, which can lead to dangerous over/under-charge conditions.</p>
 </div>
@@ -6375,6 +6462,14 @@
 <li>Repeat 2-3 times until inverter and emulator sync up</li>
 </ol>
 <p>Once synchronized, they will communicate reliably.</p>
+<h3 id="battery-emulators-clock">Battery Emulator's clock<a class="headerlink" href="#battery-emulators-clock" title="Permanent link">~</a></h3>
+<p>The Sungrow sends its time to the battery, and Battery Emulator sets its <a href="../../setup/software/webserver_guide/#clock">clock</a> from it unless NTP keeps the clock:</p>
+<ul>
+<li>Over <strong>BYD HVS/HVM over CAN</strong> the inverter sends its time every 10 seconds.</li>
+<li>Over <strong>Sungrow SBRXXX over CAN</strong> it sends its time while it starts talking to the battery.</li>
+</ul>
+<p>Battery Emulator takes the first time it receives, and after that at most one an hour, even though the inverter sends it more often. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>.</p>
+<p>The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle, or a restart more than 2 hours after the clock was last set, the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the clock waits for the inverter's next time. The main page shows no time until the clock is set.</p>
 <h3 id="example-battery-procedure-with-nissan-leaf">Example Battery Procedure with Nissan Leaf<a class="headerlink" href="#example-battery-procedure-with-nissan-leaf" title="Permanent link">~</a></h3>
 <h4 id="startup">Startup<a class="headerlink" href="#startup" title="Permanent link">~</a></h4>
 <ol>
